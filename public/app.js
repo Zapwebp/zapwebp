@@ -1692,10 +1692,10 @@ if (bgPicker && bgHexLabel) {
 }
 
 function formatKb(bytes) {
-  if (!bytes) return '0 KB';
+  if (!bytes) return '0\u00A0KB';
   const kb = bytes / 1024;
-  if (kb < 1000) return `${Math.round(kb)} KB`;
-  return `${(kb / 1024).toFixed(1)} MB`;
+  if (kb < 1000) return `${Math.round(kb)}\u00A0KB`;
+  return `${(kb / 1024).toFixed(1)}\u00A0MB`;
 }
 
 function getFileExtension(filename) {
@@ -2704,31 +2704,33 @@ function renderResultsView() {
       const row = document.createElement('div');
       row.className = 'result-list-row';
       row.innerHTML = `
-        <div class="list-row-left" title="Click to inspect & preview image">
-          <img class="list-row-thumb" src="${out.url}" alt="${escapeHtml(item.name)}" />
-          <span class="list-row-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
-        </div>
-        <div class="list-row-meta">
-          <span class="result-savings-pill">${savingsPct > 0 ? '−' : '+'}${Math.abs(savingsPct)}%</span>
-          <span class="list-row-sizes">${formatKb(item.originalSize)} → ${formatKb(out.size)}</span>
-          ${out.qualityReduced ? `
-            <span class="result-downgrade-badge" title="Quality reduced from ${out.originalQuality} to ${out.finalQuality} to fit ${out.limitKb} KB">
-              📉 ${out.originalQuality} → ${out.finalQuality}
-            </span>
-          ` : ''}
+        <div class="list-row-main">
+          <div class="list-row-left" title="Click to inspect & preview image">
+            <img class="list-row-thumb" src="${out.url}" alt="${escapeHtml(item.name)}" />
+            <span class="list-row-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</span>
+          </div>
+          <div class="list-row-meta">
+            <span class="result-savings-pill">${savingsPct > 0 ? '−' : '+'}${Math.abs(savingsPct)}%</span>
+            <span class="list-row-sizes">${formatKb(item.originalSize)} → ${formatKb(out.size)}</span>
+            ${out.qualityReduced ? `
+              <span class="result-downgrade-badge" title="Quality reduced from ${out.originalQuality} to ${out.finalQuality} to fit ${out.limitKb} KB">
+                📉 ${out.originalQuality} → ${out.finalQuality}
+              </span>
+            ` : ''}
+          </div>
         </div>
         <div class="list-row-actions">
           <button type="button" class="btn-batch-action btn-row-preview" title="${t('card.preview', 'Inspect & Preview')}" aria-label="Preview image">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-            <span>${t('card.preview', 'Preview')}</span>
+            <span class="btn-action-text">${t('card.preview', 'Preview')}</span>
           </button>
           <button type="button" class="btn-batch-action btn-row-crop" title="${t('card.crop', 'Crop & Rotate')}" aria-label="Crop image">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
-            <span>${t('card.crop', 'Crop')}</span>
+            <span class="btn-action-text">${t('card.crop', 'Crop')}</span>
           </button>
           <button type="button" class="btn-batch-action btn-batch-download" title="${t('card.download', 'Download converted file')}" aria-label="Download file">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-            <span>${t('card.download', 'Download')}</span>
+            <span class="btn-action-text">${t('card.download', 'Download')}</span>
           </button>
           <button type="button" class="btn-single-delete" title="${t('single.delete', 'Delete file')}" aria-label="Delete file">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>

@@ -57,6 +57,13 @@ This changelog records the changes included in each Zapwebp version.
 
 ### Fixed
 
+- **Mobile List View & Grid View Ergonomics & Horizontal Overflow (`public/app.js`, `public/styles.css`)**:
+  - **List Mode Horizontal Overflow & Viewport Centering**: Resolved mobile layout blowout where long unbroken filenames and four wide text buttons expanded the list row beyond viewport width, causing the centered container to push the header, thumbnails, and filenames off-screen to the left.
+  - **Adaptive Two-Tier Mobile List Row**: Refactored `.result-list-row` to wrap thumbnail, truncated filename, savings pill, and size string in a top `.list-row-main` flex tier, while collapsing action buttons into a balanced 4-button touch bar (`Preview`, `Crop`, `Download`, `Delete`) with hidden text labels, centered icons, and equal `flex: 1` width.
+  - **Grid Mode Size Text Line-Break Prevention**: Fixed typographic wrapping where `1.7 MB` broke across two lines (`1.7` on line 1 and `MB` on line 2 with `+1808%` alongside it). Enforced `white-space: nowrap;` on `.result-size-text` and `.list-row-sizes`, inserted non-breaking spaces in `formatKb` (`0\u00A0KB`, `Math.round(kb)\u00A0KB`, `(kb / 1024).toFixed(1)\u00A0MB`), and stacked `.result-meta` into a clean column on viewports under 480px.
+  - **Batch Header Bar Mobile Hierarchy**: Restructured `.batch-actions-cluster` on mobile viewports (<640px) so the primary action (`Download all (ZIP)`) takes full width (`order: -1; width: 100%`) on row 1, while `Add more`, `Delete all`, and the grid/list view switcher cleanly balance across row 2.
+  - **Container Width Safeguards**: Enforced `box-sizing: border-box; max-width: 100%; min-width: 0;` across `.tool-workspace`, `.converter-card`, `.dropzone-area`, `#results`, and `.results-container` to guarantee zero horizontal shifting or overflow across all mobile screens.
+
 - **Header Language Picker Backdrop & Clean Minimal Footer (`public/`, `zapwebp-docs/`)**:
   - **Transparent Language Backdrop**: Replaced dark tinted overlay (`rgba(0, 0, 0, 0.45)`) and 2px blur with a transparent, non-intrusive backdrop (`background: transparent; z-index: 9998;`) in both `public/styles.css` and `zapwebp-docs/public/docs.css`. Opening the language dropdown no longer dims the header or blurs page content.
   - **Dangling Footer Links Removal**: Removed stray duplicate `<a>` tags and redundant unclosed container tags outside `</footer>` in `public/index.html` that previously rendered unstyled blue links at the bottom left of the screen.
